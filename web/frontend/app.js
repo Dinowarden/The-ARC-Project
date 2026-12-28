@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const stormToggle = document.getElementById("stormToggle");
   if (stormToggle) {
     let stormActive = false;
-    renderNodes(stormActive);
+    loadDashboard(stormActive);
 
     stormToggle.addEventListener("click", () => {
       stormActive = !stormActive;
@@ -32,14 +32,83 @@ document.addEventListener("DOMContentLoaded", () => {
       stormToggle.classList.toggle("btn-danger", !stormActive);
       stormToggle.classList.toggle("btn-outline", stormActive);
 
-      const banner = document.getElementById("alertBanner");
-      if (banner) {
-        banner.classList.toggle("visible", stormActive);
-      }
-      renderNodes(stormActive);
+      loadDashboard(stormActive);
     });
   }
 });
+
+
+let dashboardRequest = 0;
+
+function setBannerVisible(visible) {
+  const banner = document.getElementById("alertBanner");
+  if (banner) {
+    banner.classList.toggle("visible", visible);
+  }
+}
+
+async function fetchJson(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Request failed: ${response.status}`);
+  }
+  return response.json();
+}
+
+async function loadDashboard(stormActive) {
+  const requestId = ++dashboardRequest;
+  const scenario = stormActive ? "storm" : "normal";
+
+  try {
+    const [nodesPayload, alertsPayload, statusPayload] = await Promise.all([
+      fetchJson(`/api/nodes?scenario=${scenario}`),
+      fetchJson(`/api/alerts?scenario=${scenario}`),
+      fetchJson(`/api/status?scenario=${scenario}`),
+    ]);
+    if (requestId !== dashboardRequest) return;
+    renderDashboard(nodesPayload.nodes, alertsPayload, statusPayload);
+  } catch (error) {
+    if (requestId !== dashboardRequest) return;
+    // Keep the demo working if the API is unavailable.
+    setBannerVisible(stormActive);
+    renderNodes(stormActive);
+  }
+}
+
+function renderDashboard(nodes, alerts, status) {
+  const tbody = document.getElementById("nodesTableBody");
+  if (!tbody) return;
+
+  tbody.innerHTML = "";
+  nodes.forEach((node) => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td><strong>${node.id}</strong></td>
+      <td>${node.location}</td>
+      <td>${node.water} cm</td>
+      <td>${node.rain} mm/hr</td>
+      <td>${node.soil}%</td>
+      <td>${node.battery}%</td>
+      <td>${node.siren}</td>
+      <td>${node.agent}</td>
+      <td><span class="status-pill ${node.statusClass}">${node.status}</span></td>
+    `;
+    tbody.appendChild(row);
+  });
+
+  const activeAlertsEl = document.getElementById("activeAlertsCount");
+  if (activeAlertsEl) {
+    activeAlertsEl.textContent = alerts.label;
+  }
+
+  const networkStateEl = document.getElementById("networkState");
+  if (networkStateEl) {
+    networkStateEl.textContent = status.networkState;
+    networkStateEl.style.color = status.networkColor;
+  }
+
+  setBannerVisible(Boolean(alerts.bannerVisible));
+}
 
 const calabarNodes = [
   { id: "ARC-01", location: "Etim Edem Park", agent: "Grace E.", baseWater: 42, baseRain: 4, baseSoil: 58, battery: 96 },
