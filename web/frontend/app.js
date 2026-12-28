@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const href = link.getAttribute("href");
     if (href === path) {
       link.classList.add("active");
+      link.setAttribute("aria-current", "page");
     }
   });
 
@@ -103,3 +104,54 @@ function renderNodes(stormActive) {
     networkStateEl.style.color = stormActive ? "var(--danger)" : "var(--accent)";
   }
 }
+// Mobile menu (hamburger) for small screens
+document.addEventListener("DOMContentLoaded", () => {
+  const navbar = document.querySelector(".navbar");
+  const toggle = document.querySelector(".nav-toggle");
+  const menu = document.getElementById("primary-nav");
+  if (!navbar || !toggle || !menu) return;
+
+  const mobileQuery = window.matchMedia("(max-width: 820px)");
+
+  function setMenuOpen(open) {
+    navbar.classList.toggle("nav-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+
+  function isMenuOpen() {
+    return toggle.getAttribute("aria-expanded") === "true";
+  }
+
+  toggle.addEventListener("click", () => {
+    setMenuOpen(!isMenuOpen());
+  });
+
+  // Close when a menu link is chosen
+  menu.addEventListener("click", (e) => {
+    if (e.target.closest("a")) setMenuOpen(false);
+  });
+
+  // Close on Escape and return focus to the button
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isMenuOpen()) {
+      setMenuOpen(false);
+      toggle.focus();
+    }
+  });
+
+  // Close when clicking or tapping outside the header
+  document.addEventListener("click", (e) => {
+    if (isMenuOpen() && !navbar.contains(e.target)) setMenuOpen(false);
+  });
+
+  // Reset when the window grows back to desktop size
+  const onBreakpointChange = (e) => {
+    if (!e.matches) setMenuOpen(false);
+  };
+  if (mobileQuery.addEventListener) {
+    mobileQuery.addEventListener("change", onBreakpointChange);
+  } else if (mobileQuery.addListener) {
+    mobileQuery.addListener(onBreakpointChange);
+  }
+});

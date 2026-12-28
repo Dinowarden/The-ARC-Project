@@ -10,7 +10,12 @@
   <header class="navbar">
     <div class="nav-container">
       <a href="index.html" class="brand"><span class="brand-dot"></span> The ARC Project</a>
-      <nav class="nav-links">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <nav class="nav-links" id="primary-nav">
         <a href="index.html">Home</a>
         <a href="about.html">About & Tech</a>
         <a href="pilot.html">Pilot & Roadmap</a>
