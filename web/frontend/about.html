@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About & Technology — The ARC Project</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand"><span class="brand-dot"></span> The ARC Project</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About & Tech</a>
+        <a href="pilot.html">Pilot & Roadmap</a>
+        <a href="login.html" class="btn btn-primary">Agency Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <span class="badge">Architecture & Mission</span>
+    <h1>Why Existing Systems Fail at the Last Mile</h1>
+    <p class="lead">
+      National weather forecasts are too broad for street-level flash floods, and imported weather stations depend on power grids and cell towers that collapse during severe storms.
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>1. Multimodal Sensor Node</h3>
+        <p>Each solar-powered ESP32 node tracks ultrasonic water-level distance, rainfall intensity, and volumetric soil moisture inside a weatherproof IP65 enclosure.</p>
+      </div>
+      <div class="card">
+        <h3>2. TinyML Anomaly Detection</h3>
+        <p>Instead of streaming raw data to the cloud, quantized machine learning runs directly on the microcontroller to flag rising flood and landslide risk offline.</p>
+      </div>
+      <div class="card">
+        <h3>3. LoRa Radio Mesh Network</h3>
+        <p>Nodes relay structured alert packets peer-to-peer over long-range, low-power LoRa radio to a central base gateway—requiring zero mobile data or internet.</p>
+      </div>
+      <div class="card">
+        <h3>4. Community Verification Layer</h3>
+        <p>Audible neighborhood sirens provide instant local warnings while trained Community Agents verify ground conditions and relay guidance to vulnerable residents.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 The ARC Project — Alert, Response, and Community.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

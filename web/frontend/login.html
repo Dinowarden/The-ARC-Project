@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agency Portal Login — The ARC Project</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand"><span class="brand-dot"></span> The ARC Project</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About & Tech</a>
+        <a href="pilot.html">Pilot & Roadmap</a>
+        <a href="login.html" class="btn btn-primary">Agency Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="auth-wrapper">
+      <div class="card">
+        <span class="badge">NEMA / SEMA Stakeholder Access</span>
+        <h2>Agency Portal Sign In</h2>
+        <p style="margin-bottom: 1.5rem;">Sign in to monitor real-time Calabar pilot telemetry. <em>(Demo mode: any credentials accepted.)</em></p>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email">Agency Email</label>
+            <input type="email" id="email" placeholder="official@sema.gov.ng" value="demo@arcproject.org" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="••••••••" value="demo1234" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+            Enter Monitoring Dashboard
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 The ARC Project — Alert, Response, and Community.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

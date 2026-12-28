@@ -1,0 +1,105 @@
+// Highlight active navigation link
+document.addEventListener("DOMContentLoaded", () => {
+  const path = window.location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".nav-links a").forEach((link) => {
+    const href = link.getAttribute("href");
+    if (href === path) {
+      link.classList.add("active");
+    }
+  });
+
+  // Login form handler (Demo / Stakeholder Portal)
+  const loginForm = document.getElementById("loginForm");
+  if (loginForm) {
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      window.location.href = "dashboard.html";
+    });
+  }
+
+  // Dashboard simulation handler
+  const stormToggle = document.getElementById("stormToggle");
+  if (stormToggle) {
+    let stormActive = false;
+    renderNodes(stormActive);
+
+    stormToggle.addEventListener("click", () => {
+      stormActive = !stormActive;
+      stormToggle.textContent = stormActive
+        ? "Reset to Normal Conditions"
+        : "Simulate Heavy Storm";
+      stormToggle.classList.toggle("btn-danger", !stormActive);
+      stormToggle.classList.toggle("btn-outline", stormActive);
+
+      const banner = document.getElementById("alertBanner");
+      if (banner) {
+        banner.classList.toggle("visible", stormActive);
+      }
+      renderNodes(stormActive);
+    });
+  }
+});
+
+const calabarNodes = [
+  { id: "ARC-01", location: "Etim Edem Park", agent: "Grace E.", baseWater: 42, baseRain: 4, baseSoil: 58, battery: 96 },
+  { id: "ARC-02", location: "Ika Ika Oqua Creek", agent: "Samuel O.", baseWater: 51, baseRain: 6, baseSoil: 64, battery: 92 },
+  { id: "ARC-03", location: "Ikot Ishie Drainage", agent: "Emeka A.", baseWater: 38, baseRain: 3, baseSoil: 52, battery: 98 },
+  { id: "ARC-04", location: "Mbukpa Hillside", agent: "Bassey K.", baseWater: 29, baseRain: 5, baseSoil: 61, battery: 89 },
+  { id: "ARC-05", location: "Marina Axis Outlet", agent: "Chika N.", baseWater: 46, baseRain: 4, baseSoil: 55, battery: 94 },
+];
+
+function renderNodes(stormActive) {
+  const tbody = document.getElementById("nodesTableBody");
+  if (!tbody) return;
+
+  tbody.innerHTML = "";
+  let criticalCount = 0;
+
+  calabarNodes.forEach((node, idx) => {
+    const water = stormActive ? node.baseWater + 85 + idx * 8 : node.baseWater;
+    const rain = stormActive ? node.baseRain + 48 + idx * 3 : node.baseRain;
+    const soil = stormActive ? Math.min(99, node.baseSoil + 32) : node.baseSoil;
+
+    let statusLabel = "Normal";
+    let statusClass = "status-normal";
+    let siren = "Standby";
+
+    if (stormActive) {
+      if (water > 130 || soil > 90) {
+        statusLabel = "Critical Flood Risk";
+        statusClass = "status-critical";
+        siren = "ACTIVE";
+        criticalCount++;
+      } else {
+        statusLabel = "Warning";
+        statusClass = "status-warning";
+        siren = "Ready";
+      }
+    }
+
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td><strong>${node.id}</strong></td>
+      <td>${node.location}</td>
+      <td>${water} cm</td>
+      <td>${rain} mm/hr</td>
+      <td>${soil}%</td>
+      <td>${node.battery}%</td>
+      <td>${siren}</td>
+      <td>${node.agent}</td>
+      <td><span class="status-pill ${statusClass}">${statusLabel}</span></td>
+    `;
+    tbody.appendChild(row);
+  });
+
+  const activeAlertsEl = document.getElementById("activeAlertsCount");
+  if (activeAlertsEl) {
+    activeAlertsEl.textContent = stormActive ? `${criticalCount} Active` : "0 Active";
+  }
+
+  const networkStateEl = document.getElementById("networkState");
+  if (networkStateEl) {
+    networkStateEl.textContent = stormActive ? "STORM ALERT" : "Online (LoRa Mesh)";
+    networkStateEl.style.color = stormActive ? "var(--danger)" : "var(--accent)";
+  }
+}

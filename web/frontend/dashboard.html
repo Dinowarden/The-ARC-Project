@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoring Dashboard — The ARC Project</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand"><span class="brand-dot"></span> The ARC Project</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About & Tech</a>
+        <a href="pilot.html">Pilot & Roadmap</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="login.html" class="btn btn-outline">Sign Out</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="dashboard-header">
+      <div>
+        <span class="badge">Demo / Pilot Simulation</span>
+        <h2>Calabar 5-Node Monitoring Console</h2>
+      </div>
+      <button id="stormToggle" class="btn btn-danger">Simulate Heavy Storm</button>
+    </div>
+
+    <div id="alertBanner" class="alert-banner">
+      CRITICAL ALERT: Flash flood & soil saturation thresholds exceeded across multiple Calabar wards. Local sirens activated; Community Agents notified over LoRa mesh.
+    </div>
+
+    <section class="grid-3">
+      <div class="card">
+        <p>Active Pilot Nodes</p>
+        <div class="stat-value">5 / 5</div>
+        <p>Base Gateway Synced</p>
+      </div>
+      <div class="card">
+        <p>Network Status</p>
+        <div class="stat-value" id="networkState" style="color: var(--accent);">Online (LoRa Mesh)</div>
+        <p>Solar + Battery Backup</p>
+      </div>
+      <div class="card">
+        <p>Active Flood Alerts</p>
+        <div class="stat-value" id="activeAlertsCount">0 Active</div>
+        <p>Real-Time TinyML Inference</p>
+      </div>
+    </section>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Node ID</th>
+            <th>Location</th>
+            <th>Water Level</th>
+            <th>Rainfall</th>
+            <th>Soil Moisture</th>
+            <th>Battery</th>
+            <th>Siren</th>
+            <th>Community Agent</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="nodesTableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 The ARC Project — Simulated Telemetry for Agency Demo & Pitch Review.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
