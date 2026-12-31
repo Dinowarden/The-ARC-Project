@@ -3,7 +3,7 @@
 
 #include <Arduino.h>
 #include <string.h>
-#include <edge_impulse_model.h>   // the library you export from Edge Impulse
+#include <FloodNode-TinyML_inferencing.h>   // the library you export from Edge Impulse
 
 // Firmware risk classes: 0 = Normal, 1 = Elevated, 2 = High, -1 = unknown label
 static int riskClassForLabel(const char* label) {
