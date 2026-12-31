@@ -2,9 +2,19 @@
 #define MODEL_H
 
 #include <Arduino.h>
+#include <string.h>
 #include <edge_impulse_model.h>   // the library you export from Edge Impulse
 
-// Returns risk class: 0 = Normal, 1 = Elevated, 2 = High
+// Firmware risk classes: 0 = Normal, 1 = Elevated, 2 = High, -1 = unknown label
+static int riskClassForLabel(const char* label) {
+  if (label == nullptr) return -1;
+  if (strcmp(label, "Normal") == 0)   return 0;
+  if (strcmp(label, "Elevated") == 0) return 1;
+  if (strcmp(label, "High") == 0)     return 2;
+  return -1;
+}
+
+// Returns risk class: 0 = Normal, 1 = Elevated, 2 = High, -1 = unknown
 // Also returns confidence (max class probability)
 int runModel(float water, float rain, float soil, float &confidence) {
   signal_t signal;
@@ -36,7 +46,9 @@ int runModel(float water, float rain, float soil, float &confidence) {
   }
 
   confidence = max_prob;
-  return predicted; // 0=Normal, 1=Elevated, 2=High (match your label order)
+  // Map by label name. Edge Impulse sorts labels alphabetically, so the
+  // model's index is not the firmware's risk class.
+  return riskClassForLabel(ei_classifier_inferencing_categories[predicted]);
 }
 
 #endif

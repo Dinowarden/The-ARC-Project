@@ -30,7 +30,8 @@ void loop() {
   const char* riskText;
   if (riskClass == 0)      riskText = "Normal";
   else if (riskClass == 1) riskText = "Elevated";
-  else                     riskText = "High";
+  else if (riskClass == 2) riskText = "High";
+  else                     riskText = "Unknown";
 
   // Adaptive sleep
   uint32_t sleepMs = getSleepTime(riskClass, confidence);
